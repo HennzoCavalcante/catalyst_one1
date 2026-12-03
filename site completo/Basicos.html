@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fundamentos básicos de LIMS e ELN</title>
+
+  <link rel="stylesheet" href="Basicos.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="page-intro">
+
+    <div class="logo">
+      <a href="#Inicio">
+        <img src="./Img/LogoAnaPaula.png" alt="Catalyst One">
+      </a>
+    </div>
+
+    <nav class="menu" aria-label="Menu de navegação">
+      <a href="Inicio.html">Início</a>
+      <a href="Basicos.html">Básicos</a>
+      <a href="Inicio.html#quizzes">Testes</a>
+      <a href="formulario.html">Contato</a>
+    </nav>
+
+    <a href="#Perfil" class="perfil" aria-label="Meu perfil">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5Zm0 2c-5.523 0-10 2.239-10 5v3h20v-3c0-2.761-4.477-5-10-5Z" />
+      </svg>
+    </a>
+
+    <div class="intro-text">
+      <h1>Fundamentos básicos<br>de <span>LIMS e ELN</span></h1>
+
+      <p>
+        Entenda como essas ferramentas ajudam a organizar informações,
+        acompanhar atividades e manter a rastreabilidade dentro de um laboratório.
+      </p>
+    </div>
+
+    <aside class="intro-note">
+      <h2>Conhecimento que acompanha cada amostra.</h2>
+
+      <p>
+        Explore os conceitos essenciais e veja como eles aparecem na rotina de um laboratório.
+      </p>
+    </aside>
+
+  </header>
+
+  <!-- INTRODUÇÃO AOS TÓPICOS -->
+
+  <section class="topics-intro">
+
+    <div class="topics-divider"></div>
+
+    <h2>Explore os fundamentos básicos</h2>
+
+    <p>
+      Selecione um tópico para abrir a explicação, consultar os pontos principais
+      e conhecer um exemplo prático.
+    </p>
+
+  </section>
+
+  <!-- TÓPICOS -->
+
+  <main class="topic-list" id="topics"></main>
+
+  <script>
+
+    const topics = [
+
+      {
+        title: 'O que é um LIMS?',
+        summary: 'Gerenciamento das informações e do fluxo de trabalho laboratorial.',
+        meaning: 'LIMS significa <em>Laboratory Information Management System</em>, ou Sistema de Gerenciamento de Informações Laboratoriais. É um software que organiza informações e processos do laboratório, ajudando a acompanhar amostras, análises, resultados e atividades.',
+        paragraph: 'O sistema centraliza registros e permite acompanhar o percurso das amostras e o andamento das atividades, desde o recebimento até etapas como análise, revisão e emissão de resultados, de acordo com sua configuração.',
+        section: 'Para que serve um LIMS?',
+        bullets: [
+          '<strong>Cadastro de amostras:</strong> registra e identifica materiais recebidos.',
+          '<strong>Organização das análises:</strong> relaciona solicitações, métodos e atividades.',
+          '<strong>Acompanhamento:</strong> permite visualizar etapas e status de trabalho.',
+          '<strong>Resultados:</strong> registra, organiza e facilita consultar dados analíticos.',
+          '<strong>Rastreabilidade:</strong> mantém informações sobre o percurso e os registros da amostra.',
+          '<strong>Relatórios:</strong> reúne dados para consulta e acompanhamento da rotina.'
+        ],
+        remember: 'O LIMS é voltado principalmente à organização do fluxo de trabalho, das amostras, análises e informações laboratoriais.',
+        example: 'Uma amostra chega ao laboratório e recebe um código de identificação. No LIMS, a equipe registra seu cadastro, vincula as análises solicitadas, acompanha o andamento e consulta os resultados quando estiverem disponíveis.'
+      },
+
+      {
+        title: 'O que é um ELN?',
+        summary: 'Registro digital de experimentos, procedimentos e observações científicas.',
+        meaning: 'ELN significa <em>Electronic Laboratory Notebook</em>, ou Caderno Eletrônico de Laboratório. É uma ferramenta digital para registrar, organizar e consultar experimentos e atividades científicas.',
+        paragraph: 'Ele substitui ou complementa cadernos físicos, permitindo documentar procedimentos, observações, resultados experimentais e conclusões de forma estruturada.',
+        section: 'Para que serve um ELN?',
+        bullets: [
+          '<strong>Registro de experimentos:</strong> documenta como um experimento foi realizado.',
+          '<strong>Procedimentos:</strong> reúne métodos, protocolos e instruções de trabalho.',
+          '<strong>Observações:</strong> registra ocorrências e informações observadas durante a atividade.',
+          '<strong>Dados e resultados:</strong> organiza dados experimentais, imagens, arquivos e resultados.',
+          '<strong>Histórico dos registros:</strong> pode manter versões e informações sobre alterações, conforme os recursos do sistema.',
+          '<strong>Compartilhamento:</strong> facilita consulta e colaboração conforme as permissões de acesso.'
+        ],
+        remember: 'O ELN é voltado principalmente à documentação do conhecimento científico e dos experimentos realizados.',
+        example: 'Uma pesquisadora avalia uma formulação. No ELN, registra o objetivo, os materiais, o procedimento, as observações, os dados obtidos e a conclusão. Depois, pode consultar o registro para entender ou reproduzir o experimento.'
+      },
+
+      {
+        title: 'Qual é a diferença entre LIMS e ELN?',
+        summary: 'Compare as funções e entenda como os sistemas podem se complementar.',
+        meaning: 'LIMS e ELN são ferramentas digitais que apoiam atividades laboratoriais, mas possuem focos diferentes. O LIMS prioriza o gerenciamento do fluxo de amostras, análises e dados operacionais; o ELN prioriza o registro e a documentação de experimentos e conhecimento científico.',
+        paragraph: 'Dependendo das necessidades e das soluções adotadas, os sistemas podem se complementar ou algumas funcionalidades podem estar reunidas em uma mesma plataforma.',
+        section: 'Principais diferenças',
+        bullets: [
+          '<strong>LIMS:</strong> organiza amostras, solicitações, etapas de análise, resultados e rastreabilidade.',
+          '<strong>ELN:</strong> documenta experimentos, métodos, observações, dados e conclusões.',
+          '<strong>Foco do LIMS:</strong> acompanhamento e padronização do trabalho laboratorial.',
+          '<strong>Foco do ELN:</strong> registro científico e preservação do conhecimento experimental.',
+          '<strong>Uso conjunto:</strong> informações operacionais e documentação científica podem se complementar, quando integradas.'
+        ],
+        remember: 'LIMS acompanha o processo laboratorial; ELN documenta o conhecimento e os experimentos. Um não é necessariamente substituto do outro.',
+        example: 'Em um laboratório, o LIMS pode acompanhar o recebimento de uma amostra e os resultados das análises. O ELN pode registrar o protocolo utilizado, as observações do pesquisador e as conclusões de um experimento relacionado.'
+      },
+
+      {
+        title: 'Cadastro e identificação de amostras',
+        summary: 'Como identificar e registrar corretamente cada material recebido.',
+        meaning: 'O cadastro de amostras reúne as informações necessárias para identificar um material recebido ou coletado e diferenciá-lo de outras amostras ao longo das atividades laboratoriais.',
+        paragraph: 'Uma identificação consistente ajuda a evitar trocas, facilita a consulta aos registros e permite associar cada amostra às solicitações, análises e informações relevantes.',
+        section: 'Quais informações podem ser cadastradas?',
+        bullets: [
+          '<strong>Código de identificação:</strong> identificador único ou controlado para localizar a amostra.',
+          '<strong>Origem:</strong> local, cliente, unidade ou ponto de coleta, conforme o processo.',
+          '<strong>Tipo de material:</strong> descrição da amostra e sua categoria.',
+          '<strong>Data e responsável:</strong> informações sobre coleta, recebimento ou cadastro.',
+          '<strong>Análises solicitadas:</strong> atividades que deverão ser realizadas com o material.',
+          '<strong>Condições de recebimento:</strong> observações e verificações pertinentes.'
+        ],
+        remember: 'Cada amostra precisa de identificação clara e registros confiáveis para que suas informações não sejam confundidas com as de outros materiais.',
+        example: 'Ao receber uma amostra de água, a equipe confere os dados, registra a origem e a data, atribui ou confirma o código de identificação e vincula as análises solicitadas.'
+      },
+
+      {
+        title: 'Acompanhamento das análises e resultados',
+        summary: 'Acompanhe as etapas de trabalho e os resultados analíticos.',
+        meaning: 'O acompanhamento permite visualizar em que etapa uma análise se encontra e consultar informações relacionadas ao seu andamento, ajudando a equipe a organizar as atividades.',
+        paragraph: 'Os status e etapas disponíveis variam conforme o laboratório e a configuração do sistema. Eles podem indicar atividades pendentes, em execução, aguardando revisão ou concluídas.',
+        section: 'O que pode ser acompanhado?',
+        bullets: [
+          '<strong>Status da análise:</strong> identifica a situação atual do trabalho.',
+          '<strong>Etapas do processo:</strong> permite acompanhar atividades previstas e realizadas.',
+          '<strong>Responsáveis:</strong> ajuda a identificar quem está conduzindo ou registrando uma etapa.',
+          '<strong>Prazos:</strong> facilita acompanhar datas e pendências.',
+          '<strong>Resultados:</strong> consulta dados registrados e, quando aplicável, sua revisão ou liberação.'
+        ],
+        remember: 'Acompanhar o status ajuda a equipe a identificar pendências e saber quais atividades ainda precisam ser realizadas.',
+        example: 'A equipe consulta o sistema e identifica que uma análise está em andamento, outra aguarda revisão e uma terceira já foi concluída. Assim, consegue organizar prioridades e acompanhar o fluxo.'
+      },
+
+      {
+        title: 'Rastreabilidade e histórico das amostras',
+        summary: 'Consulte o percurso da amostra e os registros associados.',
+        meaning: 'Rastreabilidade é a capacidade de recuperar informações sobre o percurso, as etapas, os responsáveis e os registros relacionados a uma amostra, conforme os dados mantidos pelo laboratório.',
+        paragraph: 'O histórico reúne informações registradas ao longo do processo, permitindo consultar o que ocorreu e apoiar verificações, investigações e auditorias.',
+        section: 'O que pode fazer parte do histórico?',
+        bullets: [
+          '<strong>Origem e recebimento:</strong> informações iniciais da amostra.',
+          '<strong>Etapas realizadas:</strong> atividades e movimentações registradas.',
+          '<strong>Responsáveis:</strong> usuários associados às ações, quando registradas.',
+          '<strong>Resultados:</strong> dados analíticos vinculados à amostra.',
+          '<strong>Alterações:</strong> histórico de mudanças e versões, conforme recursos do sistema.',
+          '<strong>Registros associados:</strong> documentos, observações e informações relacionadas.'
+        ],
+        remember: 'A rastreabilidade permite reconstruir o caminho da amostra e consultar os registros associados, mas depende de informações registradas corretamente.',
+        example: 'Ao surgir uma dúvida sobre um resultado, a equipe consulta o histórico da amostra para verificar seu recebimento, as etapas registradas, os dados e os documentos associados.'
+      },
+
+      {
+        title: 'Qualidade e conformidade no laboratório',
+        summary: 'Como os registros ajudam a manter processos consistentes.',
+        meaning: 'Qualidade e conformidade envolvem seguir procedimentos definidos, manter registros confiáveis e demonstrar que as atividades laboratoriais foram realizadas de forma controlada, conforme os requisitos aplicáveis.',
+        paragraph: 'Sistemas LIMS e ELN podem apoiar essas práticas ao organizar dados, disponibilizar procedimentos, registrar atividades e facilitar consultas e verificações.',
+        section: 'Como os sistemas podem ajudar?',
+        bullets: [
+          '<strong>Procedimentos:</strong> acesso a métodos e instruções de trabalho aplicáveis.',
+          '<strong>Registros:</strong> documentação das atividades e informações geradas.',
+          '<strong>Padronização:</strong> apoio à execução consistente de processos.',
+          '<strong>Verificações:</strong> facilitação da consulta e revisão de dados.',
+          '<strong>Histórico:</strong> consulta a alterações e registros, conforme funcionalidades disponíveis.',
+          '<strong>Organização:</strong> informações centralizadas para apoiar avaliações e auditorias.'
+        ],
+        remember: 'O software apoia a qualidade e a conformidade, mas não garante sozinho que o laboratório cumpra todos os requisitos.',
+        example: 'Durante uma verificação interna, a equipe consulta os registros de uma análise, confere o procedimento aplicável e revisa as informações documentadas para confirmar se o processo foi seguido.'
+      },
+
+      {
+        title: 'Etapas do ciclo de vida de uma amostra',
+        summary: 'Da coleta e recebimento até a análise e o armazenamento.',
+        meaning: 'O ciclo de vida de uma amostra representa as diferentes etapas pelas quais ela pode passar dentro de um laboratório, desde sua coleta ou recebimento até o destino final definido pelo processo.',
+        paragraph: 'As etapas variam conforme o tipo de laboratório, material e procedimento. O registro de cada fase ajuda a manter informações organizadas e a acompanhar a situação da amostra.',
+        section: 'Etapas comuns',
+        bullets: [
+          '<strong>Coleta:</strong> obtenção do material e registro de informações iniciais.',
+          '<strong>Recebimento:</strong> conferência e entrada da amostra no laboratório.',
+          '<strong>Cadastro:</strong> identificação e associação às solicitações.',
+          '<strong>Preparação:</strong> procedimentos necessários antes da análise.',
+          '<strong>Análise:</strong> execução das atividades laboratoriais.',
+          '<strong>Revisão e registro:</strong> conferência e documentação dos resultados.',
+          '<strong>Armazenamento ou descarte:</strong> destino definido conforme procedimentos aplicáveis.'
+        ],
+        remember: 'O ciclo de vida pode variar: nem toda amostra passa pelas mesmas etapas, e cada laboratório define seu fluxo de acordo com seus procedimentos.',
+        example: 'Uma amostra é coletada, recebida e identificada. Depois, passa pela preparação e análise, tem seus resultados registrados e, por fim, é armazenada ou descartada conforme as regras do laboratório.'
+      },
+
+      {
+        title: 'Relatórios e indicadores laboratoriais',
+        summary: 'Transforme dados registrados em informações úteis para a equipe.',
+        meaning: 'Relatórios organizam dados do laboratório em informações que podem ser consultadas e analisadas. Indicadores resumem aspectos do desempenho ou do andamento dos processos.',
+        paragraph: 'Eles ajudam a observar volumes de trabalho, resultados, prazos e outras informações relevantes. A utilidade depende da qualidade dos registros e da definição adequada de cada indicador.',
+        section: 'Exemplos de informações',
+        bullets: [
+          '<strong>Quantidade de amostras:</strong> volume recebido ou processado em determinado período.',
+          '<strong>Análises em andamento:</strong> visão das atividades que ainda não foram concluídas.',
+          '<strong>Prazos:</strong> acompanhamento do tempo de execução ou de possíveis atrasos.',
+          '<strong>Resultados:</strong> organização e consulta de dados analíticos.',
+          '<strong>Desempenho:</strong> indicadores definidos para acompanhar processos e tendências.'
+        ],
+        remember: 'Um relatório apresenta dados; um indicador ajuda a interpretar ou acompanhar uma medida definida. Ambos dependem de registros consistentes.',
+        example: 'A coordenação consulta um relatório semanal para observar quantas amostras foram recebidas, quantas análises foram concluídas e quais atividades estão pendentes.'
+      },
+
+      {
+        title: 'Integração entre sistemas e equipamentos',
+        summary: 'Como diferentes ferramentas podem compartilhar informações.',
+        meaning: 'Integração é a conexão entre sistemas, equipamentos ou aplicações para permitir a troca de informações e reduzir a necessidade de registrar os mesmos dados manualmente em diferentes lugares.',
+        paragraph: 'Quando disponível e configurada adequadamente, a integração pode apoiar o fluxo de dados entre o LIMS, instrumentos analíticos, sistemas corporativos e outras ferramentas usadas no laboratório.',
+        section: 'Possíveis benefícios',
+        bullets: [
+          '<strong>Menos digitação manual:</strong> reduz repetição de registros quando os dados são transferidos automaticamente.',
+          '<strong>Agilidade:</strong> facilita o envio e recebimento de informações.',
+          '<strong>Consistência:</strong> ajuda a manter dados alinhados entre sistemas.',
+          '<strong>Conectividade:</strong> permite que ferramentas diferentes participem do fluxo de trabalho.',
+          '<strong>Rastreabilidade:</strong> pode facilitar relacionar dados gerados por equipamentos às amostras e análises.'
+        ],
+        remember: 'A integração depende da compatibilidade, configuração, validação e regras de troca de dados entre as ferramentas.',
+        example: 'Um equipamento analítico gera dados e, por meio de uma integração configurada, envia informações ao sistema. A equipe confere os dados importados e os relaciona à análise correspondente.'
+      },
+
+      {
+        title: 'Segurança, permissões e responsabilidade pelos registros',
+        summary: 'Como proteger informações e organizar o acesso.',
+        meaning: 'Segurança da informação envolve proteger dados contra acesso, alteração, perda ou uso inadequado. Em sistemas laboratoriais, permissões ajudam a definir o que cada usuário pode consultar ou realizar.',
+        paragraph: 'A gestão de acessos deve acompanhar as responsabilidades de cada função. Recursos de segurança disponíveis variam entre sistemas e precisam ser configurados conforme as políticas do laboratório.',
+        section: 'Práticas importantes',
+        bullets: [
+          '<strong>Controle de acesso:</strong> disponibiliza funções de acordo com o perfil e a necessidade de trabalho.',
+          '<strong>Credenciais individuais:</strong> evita compartilhar contas de usuário.',
+          '<strong>Responsabilidade:</strong> cada pessoa deve registrar ações de forma correta.',
+          '<strong>Revisão de permissões:</strong> verifica se os acessos continuam adequados.',
+          '<strong>Proteção de dados:</strong> segue regras internas e requisitos aplicáveis.',
+          '<strong>Histórico:</strong> utiliza registros de ações e alterações quando disponíveis.'
+        ],
+        remember: 'Cada usuário deve acessar apenas o que precisa para sua função e manter responsabilidade pelos registros que realiza.',
+        example: 'Uma pessoa responsável pelo cadastro pode inserir informações de amostras, enquanto um perfil de revisão pode conferir resultados. As permissões são configuradas de acordo com as funções e regras do laboratório.'
+      },
+
+      {
+        title: 'Como escolher e implementar um LIMS ou ELN',
+        summary: 'Avalie as necessidades antes de adotar uma solução.',
+        meaning: 'Escolher e implementar um LIMS ou ELN começa pela compreensão das necessidades do laboratório, dos processos existentes, das informações que precisam ser gerenciadas e dos objetivos que se deseja alcançar.',
+        paragraph: 'A solução deve ser compatível com a rotina, os requisitos, os recursos disponíveis e a possibilidade de crescimento. A implementação também envolve planejamento, configuração, testes e preparação das pessoas que utilizarão o sistema.',
+        section: 'Pontos para avaliar',
+        bullets: [
+          '<strong>Necessidades:</strong> quais processos e dificuldades o sistema deve atender?',
+          '<strong>Funcionalidades:</strong> cadastro, fluxo de trabalho, registros, relatórios e consultas.',
+          '<strong>Usabilidade:</strong> facilidade de aprender e utilizar na rotina.',
+          '<strong>Integrações:</strong> compatibilidade com instrumentos e outros sistemas.',
+          '<strong>Segurança e rastreabilidade:</strong> controles de acesso e registros necessários.',
+          '<strong>Treinamento e suporte:</strong> recursos para preparar usuários e obter ajuda.',
+          '<strong>Escalabilidade:</strong> capacidade de acompanhar mudanças e crescimento do laboratório.'
+        ],
+        remember: 'Antes de escolher uma ferramenta, mapeie os processos e prioridades do laboratório. A melhor solução é aquela que atende às necessidades reais e pode ser implementada de forma sustentável.',
+        example: 'Um laboratório lista seus principais processos, identifica pontos críticos, compara soluções, testa funcionalidades com usuários, planeja integrações e treinamento e só então define a implantação.'
+      }
+
+    ];
+
+    const arrow = `
+      <svg viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <path d="m6 9 6 6 6-6"/>
+      </svg>
+    `;
+
+    const container = document.getElementById('topics');
+
+    topics.forEach((t, i) => {
+
+      const card = document.createElement('section');
+      card.className = 'accordion';
+
+      card.innerHTML = `
+        <button
+          class="accordion-header"
+          aria-expanded="false"
+          aria-controls="topic-content-${i}">
+
+          <div>
+            <h3>${t.title}</h3>
+            <p>${t.summary}</p>
+          </div>
+
+          <span class="accordion-icon">${arrow}</span>
+
+        </button>
+
+        <div class="accordion-content" id="topic-content-${i}">
+
+          <div class="content-main">
+
+            <h4>O que significa?</h4>
+            <p>${t.meaning}</p>
+            <p>${t.paragraph}</p>
+
+            <h4>${t.section}</h4>
+
+            <ul>
+              ${t.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+
+            <div class="example">
+              <h4>Exemplo prático</h4>
+              <p>${t.example}</p>
+            </div>
+
+          </div>
+
+          <aside class="remember">
+            <h4>✨ O que você precisa lembrar</h4>
+            <p>${t.remember}</p>
+          </aside>
+
+        </div>
+      `;
+
+      const btn = card.querySelector('.accordion-header');
+
+      btn.addEventListener('click', () => {
+        const open = card.classList.toggle('active');
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      container.appendChild(card);
+
+    });
+
+  </script>
+
+    <footer class="site-footer" id="Contato">
+      <div class="footer-container">
+        <!-- LOGO -->
+        <div class="footer-brand">
+          <img src="./Img/LogoAnaPaula.png" alt="Catalyst One" />
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="footer-navigation">
+          <h3>NAVEGAÇÃO</h3>
+
+          <ul>
+            <li><a href="Inicio.html">Inicio</a></li>
+            <li><a href="Basicos.html">Básicos</a></li>
+            <li><a href="Inicio.html#quizzes">Testes</a></li>
+            <li><a href="Comunidade.html">Comunidade</a></li>
+            <li><a href="formulario.html">Formulário</a></li>
+          </ul>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="footer-contact">
+          <h3>CONTATO</h3>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 21s8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 8 12 8 12Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            <span>São Caetano do Sul - SP</span>
+          </div>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 6-10 7L2 6" />
+            </svg>
+            <a href="mailto:catalyst.one@gmail.com">catalyst.one@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+          19.79 19.79 0 0 1-8.63-3.07
+          19.5 19.5 0 0 1-6-6
+          19.79 19.79 0 0 1-3.07-8.67
+          A2 2 0 0 1 4.11 2h3
+          a2 2 0 0 1 2 1.72
+          c.12.96.35 1.9.69 2.8
+          a2 2 0 0 1-.45 2.11L8.09 9.91
+          a16 16 0 0 0 6 6l1.27-1.27
+          a2 2 0 0 1 2.11-.45
+          c.9.34 1.84.57 2.8.69
+          A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <a href="tel:+5511999999999">+55 (11) 99999-9999</a>
+          </div>
+
+          <!-- REDES SOCIAIS -->
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 8.5H6.5V21H3.5zM9 8.5h2.9v1.7h.04a3.2 3.2 0 0 1 2.88-1.9c3.08 0 3.68 2.02 3.68 4.65V21h-3v-7.1c0-1.69-.03-2.67-1.65-2.67-1.62 0-1.87 1.2-1.87 2.6V21H9z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIREITOS AUTORAIS -->
+      <div class="footer-bottom">
+        <p>© 2026 Catalyst One – Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+</body>
+
+</html>

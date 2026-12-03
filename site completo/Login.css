@@ -1,0 +1,403 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&display=swap");
+
+:root {
+    --branco: #ffffff;
+    --preto: #000000;
+    --fundo: #f7faf9;
+
+    --azulEscuro: #03216b;
+    --azul: #1156a8;
+    --azulClaro: #71dbe2;
+    --azulBrilho: #41f2fe;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fundo);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px;
+
+    font-family: "Raleway", sans-serif;
+}
+
+/* CONTAINER */
+
+.auth-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1280px;
+    height: 850px;
+
+    overflow: hidden;
+    border-radius: 38px;
+
+    background: linear-gradient(
+        to bottom,
+        #061d60,
+        #03216b 55%,
+        #063ed2
+    );
+}
+
+/* PAINEL DE BOAS-VINDAS */
+
+.welcome-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 45%;
+    height: 100%;
+
+    background: var(--azulClaro);
+
+    border: 4px solid var(--azulClaro);
+    border-radius: 38px 32% 32% 38px / 38px 28% 28% 38px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    z-index: 2;
+
+    transition:
+        left 0.75s ease,
+        border-radius 0.75s ease;
+}
+
+.welcome-content {
+    width: 100%;
+    padding: 35px;
+    color: var(--branco);
+}
+
+.welcome-content h2 {
+    font-size: 29px;
+    font-weight: 600;
+    margin-bottom: 27px;
+}
+
+.welcome-content p {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 35px;
+}
+
+/* BOTÃO DO PAINEL */
+
+.outline-button {
+    width: 260px;
+    max-width: 100%;
+    height: 85px;
+
+    border: 2px solid var(--branco);
+    border-radius: 9px;
+
+    background: #092b80;
+    color: var(--branco);
+
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.outline-button:hover {
+    background: #061d60;
+    transform: translateY(-3px);
+}
+
+/* PAINEL DO FORMULÁRIO */
+
+.form-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 55%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 55px 6%;
+
+    color: var(--branco);
+}
+
+.form-content {
+    width: 100%;
+    max-width: 550px;
+}
+
+.form-content h1 {
+    text-align: center;
+
+    font-size: 31px;
+    font-weight: 600;
+
+    margin-bottom: 90px;
+}
+
+/* CAMPOS */
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 38px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 76px;
+
+    background: #f8f8f8;
+
+    border: 1px solid #b5e8ed;
+    border-radius: 9px;
+
+    padding: 0 65px 0 27px;
+
+    outline: none;
+
+    color: #222;
+    font-family: inherit;
+    font-size: 17px;
+}
+
+.input-box input::placeholder {
+    color: #858585;
+    font-weight: 600;
+}
+
+.input-box input:focus {
+    border: 2px solid var(--azulClaro);
+}
+
+.input-box svg {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 25px;
+    height: 25px;
+
+    fill: var(--preto);
+}
+
+/* EMAIL */
+
+.email-field {
+    display: none;
+}
+
+/* RECUPERAR SENHA */
+
+.forgot-password {
+    text-align: center;
+    margin-top: -10px;
+    margin-bottom: 115px;
+}
+
+.forgot-password a {
+    color: #b9c4dc;
+    font-size: 15px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.forgot-password a:hover {
+    color: var(--branco);
+}
+
+/* BOTÃO PRINCIPAL */
+
+.submit-button {
+    width: 100%;
+    height: 87px;
+
+    border: 1px solid #b5e8ed;
+    border-radius: 9px;
+
+    background: var(--azulClaro);
+    color: var(--branco);
+
+    font-family: inherit;
+    font-size: 27px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-button:hover {
+    background: #4eb9c9;
+    box-shadow: 0 0 20px rgba(65, 242, 254, 0.2);
+}
+
+/* MODO CADASTRO */
+
+.auth-container.register-mode .welcome-panel {
+    left: 55%;
+
+    border-radius: 32% 38px 38px 32% / 28% 38px 38px 28%;
+}
+
+.auth-container.register-mode .form-panel {
+    right: 45%;
+}
+
+.auth-container.register-mode .form-content h1 {
+    margin-bottom: 60px;
+}
+
+.auth-container.register-mode .email-field {
+    display: block;
+}
+
+.auth-container.register-mode .input-box {
+    margin-bottom: 25px;
+}
+
+.auth-container.register-mode .forgot-password {
+    display: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .auth-container {
+        height: 750px;
+    }
+
+    .welcome-content h2 {
+        font-size: 23px;
+    }
+
+    .form-panel {
+        padding: 35px 5%;
+    }
+
+    .form-content h1 {
+        margin-bottom: 60px;
+    }
+
+    .input-box input {
+        height: 65px;
+    }
+
+    .forgot-password {
+        margin-bottom: 75px;
+    }
+
+    .submit-button {
+        height: 70px;
+    }
+
+    .outline-button {
+        height: 65px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .auth-container {
+        height: auto;
+        min-height: 780px;
+        border-radius: 25px;
+    }
+
+    .welcome-panel,
+    .auth-container.register-mode .welcome-panel {
+        position: relative;
+        top: auto;
+        left: auto;
+
+        width: 100%;
+        height: 230px;
+
+        border-radius: 25px 25px 40% 15%;
+    }
+
+    .form-panel,
+    .auth-container.register-mode .form-panel {
+        position: relative;
+        top: auto;
+        right: auto;
+
+        width: 100%;
+        min-height: 530px;
+
+        padding: 45px 25px;
+    }
+
+    .form-content h1 {
+        font-size: 27px;
+        margin-bottom: 45px;
+    }
+
+    .welcome-content h2 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .welcome-content p {
+        margin-bottom: 18px;
+    }
+
+    .outline-button {
+        width: 200px;
+        height: 52px;
+        font-size: 17px;
+    }
+
+    .input-box {
+        margin-bottom: 25px;
+    }
+
+    .input-box input {
+        height: 60px;
+        font-size: 15px;
+    }
+
+    .forgot-password {
+        margin-bottom: 55px;
+    }
+
+    .submit-button {
+        height: 65px;
+        font-size: 22px;
+    }
+
+    .auth-container.register-mode .form-content h1 {
+        margin-bottom: 40px;
+    }
+}

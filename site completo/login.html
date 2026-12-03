@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Catalyst One</title>
+
+    <link rel="stylesheet" href="./Login.css">
+    <script src="./Login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="auth-container" id="authContainer">
+
+        <!-- PAINEL DE BOAS-VINDAS -->
+        <section class="welcome-panel">
+
+            <div class="welcome-content">
+
+                <h2 id="welcomeTitle">
+                    Olá, seja bem-vindo(a)!
+                </h2>
+
+                <p id="welcomeText">
+                    Não tem uma conta?
+                </p>
+
+                <button
+                    class="outline-button"
+                    id="switchButton"
+                    type="button">
+                    Register
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- PAINEL DO FORMULÁRIO -->
+        <section class="form-panel">
+
+            <div class="form-content">
+
+                <h1 id="formTitle">Login</h1>
+
+                <form id="authForm">
+
+                    <!-- NOME -->
+                    <div class="input-box">
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Nome"
+                            autocomplete="username"
+                            required>
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5Z"/>
+                        </svg>
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="input-box email-field" id="emailBox">
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email"
+                            autocomplete="email">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 4H4a2 2 0 0 0-2 2v.4l10 6.25L22 6.4V6a2 2 0 0 0-2-2ZM2 8.75V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.75l-10 6.25-10-6.25Z"/>
+                        </svg>
+
+                    </div>
+
+                    <!-- SENHA -->
+                    <div class="input-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Senha"
+                            autocomplete="current-password"
+                            required>
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2ZM9 6a3 3 0 0 1 6 0v2H9V6Z"/>
+                        </svg>
+
+                    </div>
+
+                    <!-- RECUPERAR SENHA -->
+                    <div class="forgot-password" id="forgotPassword">
+
+                        <a href="#" id="forgotLink">
+                            Esqueceu sua senha?
+                        </a>
+
+                    </div>
+
+                    <!-- BOTÃO -->
+                    <button
+                        type="submit"
+                        class="submit-button"
+                        id="submitButton">
+                        Login
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

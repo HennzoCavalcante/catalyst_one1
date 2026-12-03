@@ -1,0 +1,1021 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap");
+
+/* =========================================
+   01. VARIÁVEIS E RESET
+========================================= */
+
+:root {
+    --navy: #072274;
+    --blue: #0d489f;
+    --mint: #70c2cd;
+    --bg: #f7faf9;
+    --white: #ffffff;
+    --text: #153a7c;
+    --dark: #142f3b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Raleway", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   03. CABEÇALHO
+========================================= */
+
+.page-intro {
+  display: grid;
+
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 60px;
+
+  grid-template-areas:
+    "logo menu menu perfil"
+    "intro intro note note";
+
+  align-items: center;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+  column-gap: 35px;
+  row-gap: 60px;
+
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+/* =========================================
+   04. LOGO
+========================================= */
+
+.logo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.logo img {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+
+/* =========================================
+   05. MENU
+========================================= */
+
+.menu {
+  grid-area: menu;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: clamp(25px, 4vw, 75px);
+
+}
+
+.menu a {
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(18px, 1.6vw, 27px);
+  font-weight: 400;
+
+  color: #000000;
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* =========================================
+   06. PERFIL
+========================================= */
+
+.perfil {
+  grid-area: perfil;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--navy);
+
+  transition: 0.3s ease;
+}
+
+.perfil svg {
+  width: 42px;
+  height: 42px;
+}
+
+.perfil:hover {
+  color: var(--blue);
+  transform: scale(1.08);
+}
+
+
+
+/* =========================================
+   CABEÇALHO DO FORMULÁRIO — QUATRO ÍCONES
+========================================= */
+
+/* CONJUNTO DOS ÍCONES SOBREPOSTOS */
+
+.help-heading-icon {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.help-heading-icon img  {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+/* Diminuir as pessoas dentro dos balões */
+.help-heading-icon .icon-pessoa-mint,
+.help-heading-icon .icon-pessoa-navy {
+    width: 38px;
+    height: 38px;
+}
+/* Centralizar as pessoas dentro dos balões */
+.help-heading-icon .icon-pessoa-mint {
+    top: 8px;
+    left: 13px;
+}
+
+.help-heading-icon .icon-pessoa-navy {
+    bottom: 20px;
+    right: 13px;
+}
+
+/* Primeiro conjunto */
+.icon-balao-navy {
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.icon-pessoa-mint {
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+/* Segundo conjunto */
+.icon-balao-mint {
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+}
+
+.icon-pessoa-navy {
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+}
+
+/* =========================================
+   NOVA SEÇÃO DE APRESENTAÇÃO E CONTATO
+========================================= */
+
+.community-help {
+    width: 100%;
+    padding: 10px 0 65px;
+}
+
+.help-container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+
+    width: 90%;
+    max-width: 1600px;
+    min-height: 780px;
+
+    margin: 0 auto;
+    padding: 45px 55px;
+
+    background: linear-gradient(
+        125deg,
+        #071b5b 0%,
+        #092d91 55%,
+        #064bd8 100%
+    );
+
+    border-radius: 26px;
+}
+
+/* =========================================
+   LADO ESQUERDO
+========================================= */
+
+.help-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--white);
+    padding: 15px 0;
+}
+
+.help-intro h1 {
+    max-width: 680px;
+    margin-bottom: 85px;
+
+    color: var(--white);
+    font-size: clamp(34px, 3vw, 52px);
+    font-weight: 600;
+    line-height: 1.13;
+}
+
+.help-intro h1 span {
+    display: inline-block;
+    color: var(--mint);
+}
+
+.help-description {
+    max-width: 680px;
+    margin-bottom: 85px;
+
+    color: #c4d0ed;
+    font-size: clamp(16px, 1.3vw, 21px);
+    line-height: 1.45;
+}
+
+/* Lista de benefícios */
+
+.help-features {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.help-feature {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+
+    border: 1.5px solid var(--mint);
+    border-radius: 50%;
+
+    color: var(--mint);
+}
+
+.feature-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.help-feature p {
+    max-width: 570px;
+
+    color: #c4d0ed;
+    font-size: clamp(15px, 1.25vw, 20px);
+    line-height: 1.4;
+}
+
+/* =========================================
+   LADO DIREITO — FORMULÁRIO
+========================================= */
+
+.help-form-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 40px 38px;
+
+    background: var(--white);
+    border-radius: 24px;
+    color: var(--navy);
+}
+
+/* Cabeçalho do formulário */
+
+.help-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+.help-heading-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 115px;
+    height: 85px;
+    flex-shrink: 0;
+}
+
+.help-heading-icon .icon-balao {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    left: 0;
+    top: 0;
+    object-fit: contain;
+}
+
+.help-heading-icon .icon-pessoa {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    right: 0;
+    bottom: 0;
+    object-fit: contain;
+}
+
+.help-form-heading h2 {
+    margin-bottom: 8px;
+    color: var(--navy);
+    font-size: clamp(19px, 1.7vw, 27px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.help-form-heading p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+/* Campos */
+
+#contactForm {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: #111;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 14px;
+
+    border: 1px solid #536583;
+    border-radius: 12px;
+
+    background: #f8f9f9;
+    color: #172c43;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input,
+.form-group select {
+    height: 56px;
+}
+
+.form-group textarea {
+    height: 160px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--mint);
+    box-shadow: 0 0 0 3px rgba(112, 194, 205, 0.18);
+}
+
+/* Botão */
+
+.community-submit {
+    display: block;
+    width: 100%;
+    min-height: 58px;
+
+    margin-top: 8px;
+    padding: 15px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #103b99;
+    color: var(--white);
+
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.community-submit:hover {
+    background: #064bd8;
+    transform: translateY(-2px);
+}
+
+.form-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .help-container {
+        width: 94%;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 35px 28px;
+    }
+
+    .help-intro h1 {
+        margin-bottom: 50px;
+        font-size: 36px;
+    }
+
+    .help-description {
+        margin-bottom: 50px;
+        font-size: 16px;
+    }
+
+    .help-features {
+        gap: 30px;
+    }
+
+    .help-form-card {
+        padding: 30px 24px;
+    }
+
+    .help-form-heading {
+        gap: 10px;
+    }
+
+    .help-heading-icon {
+        width: 85px;
+        height: 75px;
+    }
+
+    .help-heading-icon .icon-balao,
+    .help-heading-icon .icon-pessoa {
+        width: 58px;
+        height: 58px;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .help-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        width: 92%;
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .help-intro h1 {
+        margin-bottom: 30px;
+        font-size: clamp(30px, 7vw, 42px);
+    }
+
+    .help-description {
+        margin-bottom: 35px;
+    }
+
+    .help-features {
+        gap: 25px;
+    }
+
+    .help-feature p {
+        font-size: 15px;
+    }
+
+    .help-form-card {
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .help-container {
+        width: 94%;
+        padding: 28px 17px;
+        border-radius: 18px;
+    }
+
+    .help-intro h1 {
+        font-size: 30px;
+    }
+
+    .help-description {
+        font-size: 15px;
+    }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .feature-icon svg {
+        width: 33px;
+        height: 33px;
+    }
+
+    .help-form-card {
+        padding: 25px 18px;
+        border-radius: 17px;
+    }
+
+    .help-form-heading {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .help-heading-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .help-heading-icon .icon-balao,
+    .help-heading-icon .icon-pessoa {
+        width: 47px;
+        height: 47px;
+    }
+
+    .help-form-heading h2 {
+        font-size: 17px;
+    }
+
+    .help-form-heading p {
+        font-size: 12px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-group input,
+    .form-group select {
+        height: 49px;
+    }
+
+    .form-group textarea {
+        height: 140px;
+    }
+
+    .community-submit {
+        font-size: 16px;
+    }
+}
+
+
+
+
+
+
+
+/* FOOTER */
+
+
+
+.site-footer {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  background-color: #072274;
+  color: #ffffff;
+
+  padding: 70px 7% 20px;
+  margin-top: 100px;
+
+  font-family: "Raleway", sans-serif;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.2fr;
+
+  gap: 60px;
+
+  max-width: 1600px;
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+/* LOGO */
+
+.footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 280px;
+}
+
+.footer-brand img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+
+  filter: brightness(0) invert(1);
+}
+
+/* TÍTULOS */
+
+.footer-navigation h3,
+.footer-contact h3 {
+  font-size: 26px;
+  font-weight: 700;
+
+  color: #70c2cd;
+
+  margin-bottom: 25px;
+}
+
+/* NAVEGAÇÃO */
+
+.footer-navigation ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-navigation li {
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.footer-navigation li::before {
+  content: "•";
+
+  position: absolute;
+  left: 0;
+
+  color: #70c2cd;
+  font-size: 22px;
+}
+
+.footer-navigation a {
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 20px;
+
+  transition: color 0.3s ease;
+}
+
+.footer-navigation a:hover {
+  color: #70c2cd;
+}
+
+/* CONTATO */
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+
+  gap: 25px;
+
+  margin-bottom: 25px;
+}
+
+.contact-item svg {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: #70c2cd;
+
+  stroke-width: 1.7;
+}
+
+.contact-item span,
+.contact-item a {
+  font-size: 20px;
+  font-weight: 400;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #70c2cd;
+}
+
+/* REDES SOCIAIS */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  margin-top: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  transition: 0.3s ease;
+}
+
+.footer-social svg {
+  width: 42px;
+  height: 42px;
+}
+
+.footer-social a:hover {
+  color: #70c2cd;
+  transform: translateY(-3px);
+}
+
+/* DIREITOS AUTORAIS */
+
+.footer-bottom {
+  text-align: center;
+
+  margin-top: 40px;
+  padding-top: 15px;
+}
+
+.footer-bottom p {
+  font-size: 20px;
+  font-weight: 400;
+
+  color: #ffffff;
+}
+
+/* SEÇÃO BÁSICOS */
+
+#secao-basicos {
+  width: 100%;
+  height: 610px;
+  background-color: #092979;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Raleway", sans-serif;
+  color: white;
+
+  /* Círculos decorativos do fundo */
+  background-image:
+    radial-gradient(circle, rgba(15, 76, 160, 0.25) 0 15px, transparent 16px),
+    radial-gradient(circle, rgba(15, 76, 160, 0.18) 0 15px, transparent 16px);
+
+  background-size: 190px 140px;
+  background-position: 50px 10px, 120px 80px;
+}
+
+/* CONTEÚDO CENTRAL */
+
+.conteudo-basicos {
+  width: 740px;
+  position: relative;
+  z-index: 2;
+
+  margin-left: 100px;
+  margin-top: 10px;
+}
+
+.conteudo-basicos h1 {
+  font-size: 90px;
+  font-weight: 500;
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+/* DESCRIÇÃO */
+
+.descricao-basicos {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.25;
+
+  margin-bottom: 30px;
+}
+
+/* LISTA */
+
+.lista-basicos {
+  margin-top: 30px;
+}
+
+.lista-basicos p {
+  font-size: 21px;
+  font-weight: 400;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 10px;
+}
+
+.lista-basicos span {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* BOTÃO */
+
+.botao-basicos {
+  margin-top: 75px;
+  text-align: center;
+}
+
+.botao-basicos button {
+  background-color: var(--azulClaro);
+  color: #061E60;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 12px 25px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-basicos button:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 20px var(--azulBrilho);
+  transform: scale(1.03);
+}
+
+/* ------------ BASICOS ------------ */
+
+
+#secao-basicos {
+  width: 100%;
+  height: 610px;
+
+  background-image: url("img/Banner\ fundamentos.jpg");
+
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Raleway", sans-serif;
+  color: white;
+
+  background-color: var(--fundo);
+}
+
+/* CONTEÚDO */
+
+.conteudo-basicos {
+  width: 740px;
+  margin-left: 100px;
+  margin-top: 10px;
+}
+
+/* TÍTULO */
+
+.conteudo-basicos h1 {
+  font-size: 90px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* DESCRIÇÃO */
+
+.descricao-basicos {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 30px;
+}
+
+/* LISTA */
+
+.lista-basicos {
+  margin-top: 30px;
+}
+
+.lista-basicos p {
+  font-size: 21px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+/* BOTÃO */
+
+.botao-basicos {
+  display: block;
+  margin: 75px auto 0;
+
+  background-color: var(--azulClaro);
+  color: #061E60;
+
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-basicos:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 20px var(--azulBrilho);
+  transform: scale(1.03);
+}

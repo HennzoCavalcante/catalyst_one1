@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dúvidas e Comentários | Catalyst One</title>
+
+    <link rel="stylesheet" href="Comunidade.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="Comunidade.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="page-intro" id="Inicio">
+
+         <div class="logo">
+      <a href="#Inicio">
+        <img src="./Img/LogoAnaPaula.png" alt="Catalyst One">
+      </a>
+    </div>
+
+    <nav class="menu" aria-label="Menu de navegação">
+      <a href="Inicio.html">Início</a>
+      <a href="Basicos.html">Básicos</a>
+      <a href="Inicio.html#quizzes">Testes</a>
+      <a href="formulario.html">Contato</a>
+    </nav>
+
+    <a href="#Perfil" class="perfil" aria-label="Meu perfil">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5Zm0 2c-5.523 0-10 2.239-10 5v3h20v-3c0-2.761-4.477-5-10-5Z" />
+      </svg>
+    </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- DÚVIDAS E PERGUNTAS FREQUENTES -->
+        <section class="community-help" id="Contato">
+
+            <div class="help-container">
+
+                <!-- FORMULÁRIO -->
+                <div class="help-form-card">
+
+                    <div class="help-form-heading">
+
+                        <div class="help-heading-icon">
+                            <img src="./Img/Vector.svg" class="icon-balao" alt="">
+
+                            <img src="./Img/Vector-1.svg" class="icon-pessoa" alt="">
+                        </div>
+
+                        <div>
+                            <h2>Envie sua dúvida ou seu comentário</h2>
+
+                            <p>
+                                Não encontrou a resposta que procura?
+                                Escreva sua pergunta abaixo.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="contactForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="community-name">NOME COMPLETO *</label>
+
+                                <input type="text" id="community-name" placeholder="Digite seu nome" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="community-email">E-MAIL *</label>
+
+                                <input type="email" id="community-email" placeholder="Seu@email.com" required>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="community-category">CATEGORIA *</label>
+
+                            <select id="community-category" required>
+                                <option value="" disabled selected>
+                                    Selecione uma categoria
+                                </option>
+
+                                <option value="LIMS">LIMS</option>
+                                <option value="ELN">ELN</option>
+                                <option value="Tutoriais">Tutoriais</option>
+                                <option value="Simulações">Simulações</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="community-message">ASSUNTO *</label>
+
+                            <textarea id="community-message" placeholder="Escreva sua pergunta ou comentário..."
+                                required></textarea>
+
+                        </div>
+
+
+                        <button type="submit" class="community-submit">
+                            Enviar mensagem
+                        </button>
+
+                        <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- PERGUNTAS FREQUENTES -->
+                <div class="faq-area">
+
+                    <h2 class="faq-title">Perguntas frequentes</h2>
+
+                    <div class="faq-list">
+
+                        <article class="faq-item">
+
+                            <button class="faq-question" type="button" aria-expanded="false">
+
+                                <span>
+                                    Preciso ter experiência em laboratório para aprender?
+                                </span>
+
+                                <span class="faq-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </span>
+
+                            </button>
+
+                            <div class="faq-answer">
+                                <div>
+                                    <p>
+                                        Não! A Catalyst One foi desenvolvida
+                                        especialmente para iniciantes.
+                                        Os conteúdos apresentam os conceitos
+                                        de forma simples e gradual.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </article>
+
+
+                        <article class="faq-item">
+
+                            <button class="faq-question" type="button" aria-expanded="false">
+
+                                <span>
+                                    Como funcionam as simulações educativas?
+                                </span>
+
+                                <span class="faq-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </span>
+
+                            </button>
+
+                            <div class="faq-answer">
+                                <div>
+                                    <p>
+                                        As simulações apresentam situações
+                                        inspiradas na rotina de um laboratório.
+                                        Você pode acompanhar etapas e praticar
+                                        conceitos em um ambiente educativo,
+                                        sem conexão com um LIMS real.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </article>
+
+
+                        <article class="faq-item">
+
+                            <button class="faq-question" type="button" aria-expanded="false">
+
+                                <span>
+                                    Como posso acessar os tutoriais e atividades?
+                                </span>
+
+                                <span class="faq-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </span>
+
+                            </button>
+
+                            <div class="faq-answer">
+                                <div>
+                                    <p>
+                                        Basta acessar a área de conteúdos
+                                        da plataforma e escolher o assunto
+                                        que deseja aprender. Os tutoriais
+                                        estão organizados por temas.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </article>
+
+
+                        <article class="faq-item">
+
+                            <button class="faq-question" type="button" aria-expanded="false">
+
+                                <span>
+                                    Posso acessar os conteúdos novamente depois de concluí-los?
+                                </span>
+
+                                <span class="faq-arrow">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </span>
+
+                            </button>
+
+                            <div class="faq-answer">
+                                <div>
+                                    <p>
+                                        Sim! Você pode retornar aos conteúdos
+                                        para revisar os conceitos, consultar
+                                        explicações e praticar novamente.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMENTÁRIOS DA COMUNIDADE -->
+        <section class="community-comments">
+
+            <div class="comments-container">
+
+                <div class="comments-heading">
+
+                    <svg viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="25" cy="17" r="11" stroke="#072274" stroke-width="3" />
+
+                        <circle cx="55" cy="17" r="11" stroke="#072274" stroke-width="3" />
+
+                        <path d="M5 59C5 43 14 35 25 35C36 35 45 43 45 59H5Z" stroke="#072274" stroke-width="3"
+                            stroke-linejoin="round" />
+
+                        <path d="M38 43C42 38 48 35 55 35C67 35 75 43 75 59H49" stroke="#072274" stroke-width="3"
+                            stroke-linejoin="round" />
+
+                    </svg>
+
+                    <h2>Comentários da comunidade</h2>
+
+                </div>
+
+
+                <div class="comments-grid">
+
+                    <!-- COMENTÁRIO 1 -->
+                    <article class="comment-card">
+
+                        <div class="comment-header">
+
+                            <div class="comment-user">
+
+                                <div class="comment-avatar">LF</div>
+
+                                <div>
+                                    <h3>Lucas Ferreira</h3>
+                                    <p>Estudante de Química</p>
+                                </div>
+
+                            </div>
+
+                            <span class="comment-date">2 dias atrás</span>
+
+                        </div>
+
+                        <p class="comment-text">
+                            "Os tutoriais passo a passo são muito bons,
+                            principalmente para quem está começando.
+                            A plataforma deixa o aprendizado mais simples
+                            e organizado."
+                        </p>
+
+                        <button class="comment-like" type="button" aria-pressed="false"
+                            aria-label="Curtir comentário de Lucas Ferreira">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 11h10.5a2 2 0 0 0 1.9-1.4l2-7A2 2 0 0 0 19.5 10H14l1-5a2 2 0 0 0-2-2l-6 7v11Z" />
+                            </svg>
+
+                            <span class="like-count">5</span>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- COMENTÁRIO 2 -->
+                    <article class="comment-card">
+
+                        <div class="comment-header">
+
+                            <div class="comment-user">
+
+                                <div class="comment-avatar">MC</div>
+
+                                <div>
+                                    <h3>Mariana Costa</h3>
+                                    <p>Estudante de Biomedicina</p>
+                                </div>
+
+                            </div>
+
+                            <span class="comment-date">5 dias atrás</span>
+
+                        </div>
+
+                        <p class="comment-text">
+                            "Gostei muito da forma como os conteúdos
+                            são explicados. Nunca tinha entendido direito
+                            o que era um LIMS, mas os exemplos ajudaram
+                            bastante a visualizar como funciona na prática."
+                        </p>
+
+                        <button class="comment-like" type="button" aria-pressed="false"
+                            aria-label="Curtir comentário de Mariana Costa">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 11h10.5a2 2 0 0 0 1.9-1.4l2-7A2 2 0 0 0 19.5 10H14l1-5a2 2 0 0 0-2-2l-6 7v11Z" />
+                            </svg>
+
+                            <span class="like-count">1</span>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- COMENTÁRIO 3 -->
+                    <article class="comment-card">
+
+                        <div class="comment-header">
+
+                            <div class="comment-user">
+
+                                <div class="comment-avatar">AB</div>
+
+                                <div>
+                                    <h3>Ana Beatriz Martins</h3>
+                                    <p>Analista de laboratório</p>
+                                </div>
+
+                            </div>
+
+                            <span class="comment-date">7 dias atrás</span>
+
+                        </div>
+
+                        <p class="comment-text">
+                            "A parte de rastreabilidade das amostras foi
+                            a que mais me chamou atenção. É interessante
+                            entender como o sistema ajuda a manter todas
+                            as informações organizadas."
+                        </p>
+
+                        <button class="comment-like" type="button" aria-pressed="false"
+                            aria-label="Curtir comentário de Ana Beatriz Martins">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 11h10.5a2 2 0 0 0 1.9-1.4l2-7A2 2 0 0 0 19.5 10H14l1-5a2 2 0 0 0-2-2l-6 7v11Z" />
+                            </svg>
+
+                            <span class="like-count">3</span>
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- COMENTÁRIO 4 -->
+                    <article class="comment-card">
+
+                        <div class="comment-header">
+
+                            <div class="comment-user">
+
+                                <div class="comment-avatar">PH</div>
+
+                                <div>
+                                    <h3>Pedro Henrique</h3>
+                                    <p>Estudante de Engenharia Química</p>
+                                </div>
+
+                            </div>
+
+                            <span class="comment-date">5 dias atrás</span>
+
+                        </div>
+
+                        <p class="comment-text">
+                            "Achei a proposta muito interessante.
+                            As explicações são diretas e não ficam
+                            usando termos complicados sem explicar
+                            o significado."
+                        </p>
+
+                        <button class="comment-like" type="button" aria-pressed="false"
+                            aria-label="Curtir comentário de Pedro Henrique">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 11h10.5a2 2 0 0 0 1.9-1.4l2-7A2 2 0 0 0 19.5 10H14l1-5a2 2 0 0 0-2-2l-6 7v11Z" />
+                            </svg>
+
+                            <span class="like-count">2</span>
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer" id="Contato">
+      <div class="footer-container">
+        <!-- LOGO -->
+        <div class="footer-brand">
+          <img src="./Img/LogoAnaPaula.png" alt="Catalyst One" />
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="footer-navigation">
+          <h3>NAVEGAÇÃO</h3>
+
+          <ul>
+            <li><a href="Inicio.html">Inicio</a></li>
+            <li><a href="Basicos.html">Básicos</a></li>
+            <li><a href="Inicio.html#quizzes">Testes</a></li>
+            <li><a href="Comunidade.html">Comunidade</a></li>
+            <li><a href="formulario.html">Formulário</a></li>
+          </ul>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="footer-contact">
+          <h3>CONTATO</h3>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 21s8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 8 12 8 12Z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            <span>São Caetano do Sul - SP</span>
+          </div>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 6-10 7L2 6" />
+            </svg>
+            <a href="mailto:catalyst.one@gmail.com">catalyst.one@gmail.com</a>
+          </div>
+
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+          19.79 19.79 0 0 1-8.63-3.07
+          19.5 19.5 0 0 1-6-6
+          19.79 19.79 0 0 1-3.07-8.67
+          A2 2 0 0 1 4.11 2h3
+          a2 2 0 0 1 2 1.72
+          c.12.96.35 1.9.69 2.8
+          a2 2 0 0 1-.45 2.11L8.09 9.91
+          a16 16 0 0 0 6 6l1.27-1.27
+          a2 2 0 0 1 2.11-.45
+          c.9.34 1.84.57 2.8.69
+          A2 2 0 0 1 22 16.92Z" />
+            </svg>
+            <a href="tel:+5511999999999">+55 (11) 99999-9999</a>
+          </div>
+
+          <!-- REDES SOCIAIS -->
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+              </svg>
+            </a>
+
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 8.5H6.5V21H3.5zM9 8.5h2.9v1.7h.04a3.2 3.2 0 0 1 2.88-1.9c3.08 0 3.68 2.02 3.68 4.65V21h-3v-7.1c0-1.69-.03-2.67-1.65-2.67-1.62 0-1.87 1.2-1.87 2.6V21H9z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIREITOS AUTORAIS -->
+      <div class="footer-bottom">
+        <p>© 2026 Catalyst One – Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+</body>
+
+</html>

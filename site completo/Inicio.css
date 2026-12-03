@@ -1,0 +1,1810 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* ==================================================
+   01. RESET E VARIÁVEIS
+================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --branco: #fff;
+  --preto: #000;
+  --fundo: #f7faf9;
+  --azulEscuro: #03216b;
+  --azul: #1156a8;
+  --azulClaro: #71dbe2;
+  --azulBrilho: #41f2fe;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--fundo);
+  font-family: "Raleway", sans-serif;
+}
+
+main {
+  display: block;
+  width: 100%;
+}
+
+.espaco_lateral {
+  width: 85%;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+
+/* ==================================================
+   02. CABEÇALHO E MENU
+================================================== */
+
+.page-intro {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) 60px;
+  grid-template-areas: "logo menu perfil";
+  align-items: center;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 30px 5% 45px;
+
+  column-gap: 35px;
+}
+
+.logo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.logo img {
+  display: block;
+  width: 130px;
+  height: auto;
+}
+
+.menu {
+  grid-area: menu;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(25px, 4vw, 75px);
+}
+
+.menu a {
+  font-size: clamp(18px, 1.6vw, 27px);
+  font-weight: 400;
+  color: var(--preto);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--azul);
+  text-decoration: underline;
+}
+
+.perfil {
+  grid-area: perfil;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--azulEscuro);
+  transition: 0.3s ease;
+}
+
+.perfil svg {
+  width: 42px;
+  height: 42px;
+}
+
+.perfil:hover {
+  color: var(--azul);
+  transform: scale(1.08);
+}
+
+
+/* ==================================================
+   03. BANNER E CARROSSEL
+================================================== */
+
+#banner {
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 190px;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 805px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+#banner1 {
+  background-image: url("img/Group 776.jpg");
+}
+
+#banner2 {
+  background-image: url("img/Group 777.svg");
+}
+
+/* TEXTOS DO BANNER */
+
+#banner-titulo p {
+  color: var(--branco);
+}
+
+#banner-titulo span {
+  color: var(--azulClaro);
+}
+
+#banner-titulo span,
+#banner-titulo p {
+  font-size: 76px;
+  font-weight: 700;
+  margin-right: 18px;
+}
+
+#banner-titulo #linha1 p,
+#banner-titulo #linha1 span {
+  margin-top: 125px;
+}
+
+#linha1,
+#linha2 {
+  display: flex;
+}
+
+#banner-titulo,
+#banner-texto,
+#banner-botao {
+  margin-left: 170px;
+}
+
+#banner-texto,
+#banner-botao {
+  margin-top: 90px;
+}
+
+#banner-texto p {
+  color: var(--branco);
+  font-size: 24px;
+  font-weight: 300;
+  margin-right: 15px;
+}
+
+/* BOTÃO DO BANNER */
+
+#banner-botao button {
+  background-color: var(--azulClaro);
+  border: none;
+  border-radius: 15px;
+
+  padding: 25px 30px;
+  cursor: pointer;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+#banner-botao button:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 30px var(--azulBrilho);
+}
+
+/* SETAS */
+
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+
+  background: rgba(0, 0, 0, 0.35);
+  color: white;
+
+  border: none;
+  border-radius: 50%;
+
+  width: 50px;
+  height: 50px;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.seta:hover {
+  background: var(--azulClaro);
+}
+
+.anterior {
+  left: 30px;
+}
+
+.proximo {
+  right: 30px;
+}
+
+/* INDICADORES */
+
+.indicadores {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  display: flex;
+  gap: 12px;
+}
+
+.bolinha {
+  width: 13px;
+  height: 13px;
+
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.bolinha.ativa {
+  background-color: var(--azulClaro);
+  transform: scale(1.2);
+}
+
+
+/* ==================================================
+   04. CARDS INICIAIS
+================================================== */
+
+#cards {
+  position: relative;
+  margin-bottom: 210px;
+}
+
+#carta {
+  display: flex;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.card {
+  width: 400px;
+  height: 400px;
+
+  background-color: var(--branco);
+  border: 2px solid var(--azul);
+  border-radius: 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 40px;
+
+  font-family: "Raleway", sans-serif;
+  transition: 0.3s;
+}
+
+.card svg,
+.card img {
+  color: var(--azulEscuro);
+
+  width: 125px;
+  height: 125px;
+
+  margin-bottom: 40px;
+  transition: 0.3s;
+}
+
+.card-titulo {
+  font-size: 26px;
+  margin-bottom: 30px;
+}
+
+.card-texto {
+  display: flex;
+  text-align: center;
+
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  color: var(--azulClaro);
+  border-color: var(--azulBrilho);
+}
+
+.card:hover svg {
+  color: var(--azulBrilho);
+}
+
+.card:hover img {
+  filter: brightness(0) saturate(100%) invert(70%) sepia(30%) saturate(700%) hue-rotate(140deg);
+}
+
+/* FAIXA AZUL */
+
+.faixa-azul {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+
+  width: 100%;
+  height: 220px;
+
+  background-image: linear-gradient(to bottom, #011C6E, #012887);
+
+  color: #ffffff;
+  z-index: -1;
+}
+
+
+/* ==================================================
+   05. FUNDAMENTOS BÁSICOS
+================================================== */
+
+#secao-basicos {
+  width: 100%;
+  min-height: 610px;
+
+  background-image: url("img/Banner fundamentos.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-color: #092979;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Raleway", sans-serif;
+  color: white;
+
+  margin-bottom: 210px;
+}
+
+#secao-basicos a,
+#secao-basicos a:link,
+#secao-basicos a:visited,
+#secao-basicos a:hover,
+#secao-basicos a:active,
+.botao-basicos,
+.botao-basicos a {
+  text-decoration: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.conteudo-basicos {
+  width: 740px;
+  position: relative;
+  z-index: 2;
+
+  margin-left: 100px;
+  margin-top: 10px;
+}
+
+.conteudo-basicos h1 {
+  font-size: 90px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.descricao-basicos {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 30px;
+}
+
+.lista-basicos {
+  margin-top: 30px;
+}
+
+.lista-basicos p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 21px;
+  font-weight: 400;
+
+  margin-bottom: 10px;
+}
+
+.lista-basicos span {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.botao-basicos {
+  display: block;
+  width: fit-content;
+
+  margin: 75px auto 0;
+
+  background-color: var(--azulClaro);
+  color: #061E60;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 12px 25px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-basicos:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 20px var(--azulBrilho);
+  transform: scale(1.03);
+}
+
+
+/* ==================================================
+   06. QUIZZES
+================================================== */
+
+#quizzes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 210px;
+  scroll-margin-top: 100px;
+}
+
+#quizzes h1 {
+  font-size: 50px;
+  font-family: "Raleway", sans-serif;
+
+  margin-top: 0;
+  margin-bottom: 50px;
+}
+
+#card-conhecimento {
+  width: 100%;
+  min-height: 500px;
+
+  background-image: linear-gradient(to bottom, #011C6E, #0139C2);
+  border-radius: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 47px;
+}
+
+#frase-lado {
+  color: var(--branco);
+  font-size: 30px;
+  font-family: "Raleway", sans-serif;
+}
+
+#cards-quiz {
+  display: flex;
+  gap: 70px;
+}
+
+.parte-azul,
+.parte-branca {
+  width: 540px;
+}
+
+.parte-azul {
+  height: 170px;
+
+  background-color: var(--azul);
+  border-radius: 20px 20px 0 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.parte-azul img {
+  height: 120px;
+  width: 130px;
+}
+
+.parte-branca {
+  height: 225px;
+
+  background-color: var(--branco);
+  border-radius: 0 0 20px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  padding: 20px;
+}
+
+.parte-branca h2 {
+  font-family: "Raleway", sans-serif;
+  font-size: 29px;
+  color: var(--preto);
+
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.parte-branca p {
+  font-family: "Raleway", sans-serif;
+  font-size: 17px;
+  color: var(--preto);
+  font-weight: 300;
+
+  margin-bottom: 20px;
+}
+
+.parte-branca a {
+  align-self: flex-end;
+}
+
+.parte-branca button {
+  background-color: var(--azulClaro);
+  border: none;
+  border-radius: 10px;
+
+  padding: 13px;
+  cursor: pointer;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+.parte-branca button:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 15px var(--azulBrilho);
+}
+
+
+/* ==================================================
+   07. CONTATO / DÚVIDAS
+================================================== */
+
+#contato {
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+#card-contato {
+  width: 100%;
+  max-width: 1180px;
+  height: auto;
+
+  margin: 0 auto;
+
+  background-image: linear-gradient(to bottom, #011C6E, #0139C2);
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  padding: 70px 30px;
+  text-align: center;
+}
+
+#card-contato h1 {
+  font-family: "Raleway", sans-serif;
+  font-size: 70px;
+  color: var(--branco);
+  font-weight: 600;
+  text-align: center;
+}
+
+#card-contato p {
+  font-family: "Raleway", sans-serif;
+  font-size: 30px;
+  color: var(--branco);
+  font-weight: 300;
+
+  padding: 50px 0 70px;
+  text-align: center;
+}
+
+#card-contato button {
+  background-color: var(--azulClaro);
+  border: none;
+  border-radius: 8px;
+
+  padding: 13px 60px;
+  cursor: pointer;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+
+  transition: 0.3s;
+}
+
+#card-contato button:hover {
+  background-color: var(--azulBrilho);
+  box-shadow: 0 0 15px var(--azulBrilho);
+}
+
+
+/* ==================================================
+   08. FOOTER
+================================================== */
+
+.site-footer {
+  width: 100%;
+  margin-top: 190px;
+
+  background-color: #072274;
+  color: #ffffff;
+
+  padding: 70px 7% 20px;
+
+  font-family: "Raleway", sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.2fr;
+
+  gap: 60px;
+
+  max-width: 1600px;
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+.footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 280px;
+}
+
+.footer-brand img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+
+  filter: brightness(0) invert(1);
+}
+
+.footer-navigation h3,
+.footer-contact h3 {
+  font-size: 26px;
+  font-weight: 700;
+
+  color: #70c2cd;
+  margin-bottom: 25px;
+}
+
+.footer-navigation ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-navigation li {
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.footer-navigation li::before {
+  content: "•";
+
+  position: absolute;
+  left: 0;
+
+  color: #70c2cd;
+  font-size: 22px;
+}
+
+.footer-navigation a {
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.footer-navigation a:hover {
+  color: #70c2cd;
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.contact-item svg {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: #70c2cd;
+  stroke-width: 1.7;
+}
+
+.contact-item span,
+.contact-item a {
+  font-size: 20px;
+  font-weight: 400;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #70c2cd;
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  margin-top: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  transition: 0.3s ease;
+}
+
+.footer-social svg {
+  width: 42px;
+  height: 42px;
+}
+
+.footer-social a:hover {
+  color: #70c2cd;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+
+  margin-top: 40px;
+  padding-top: 15px;
+}
+
+.footer-bottom p {
+  font-size: 20px;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+
+/* ==================================================
+   09. RESPONSIVIDADE
+   TODAS AS ADAPTAÇÕES FICAM ABAIXO
+================================================== */
+
+
+/* NOTEBOOKS */
+
+@media (max-width: 1100px) {
+
+  .page-intro {
+    grid-template-columns: 120px minmax(0, 1fr) 45px;
+    padding: 25px 5%;
+    column-gap: 15px;
+  }
+
+  .logo img {
+    width: 105px;
+  }
+
+  .menu {
+    gap: 20px;
+  }
+
+  .menu a {
+    font-size: 17px;
+  }
+
+  .perfil svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  /* BANNER */
+
+  #banner {
+    margin-bottom: 160px;
+  }
+
+  .carousel {
+    height: 650px;
+  }
+
+  .slide {
+    background-size: cover;
+    background-position: center;
+  }
+
+  #banner-titulo,
+  #banner-texto,
+  #banner-botao {
+    margin-left: 8%;
+  }
+
+  #banner-titulo span,
+  #banner-titulo p {
+    font-size: clamp(42px, 6vw, 65px);
+  }
+
+  #banner-texto p {
+    font-size: 20px;
+  }
+
+  #banner-botao button {
+    font-size: 20px;
+    padding: 20px 25px;
+  }
+
+  /* CARDS */
+
+  #cards {
+    margin-bottom: 170px;
+  }
+
+  #carta {
+    gap: 20px;
+  }
+
+  .card {
+    width: 31%;
+    height: 350px;
+    padding: 25px 18px;
+  }
+
+  .card svg,
+  .card img {
+    width: 95px;
+    height: 95px;
+    margin-bottom: 25px;
+  }
+
+  .card-titulo {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .card-texto {
+    font-size: 17px;
+  }
+
+  /* FUNDAMENTOS */
+
+  #secao-basicos {
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 170px;
+  }
+
+  .conteudo-basicos {
+    width: 60%;
+    margin-left: 5%;
+  }
+
+  .conteudo-basicos h1 {
+    font-size: 65px;
+  }
+
+  .descricao-basicos {
+    font-size: 19px;
+  }
+
+  .lista-basicos p {
+    font-size: 17px;
+  }
+
+  /* QUIZZES */
+
+  #quizzes {
+    margin-bottom: 170px;
+  }
+
+  #card-conhecimento {
+    min-height: 500px;
+    padding: 40px 30px;
+    gap: 25px;
+  }
+
+  #frase-lado {
+    font-size: 23px;
+  }
+
+  #cards-quiz {
+    width: 65%;
+    gap: 20px;
+  }
+
+  .card-quiz {
+    width: 50%;
+    min-width: 0;
+  }
+
+  .parte-azul,
+  .parte-branca {
+    width: 100%;
+  }
+
+  .parte-branca {
+    padding: 18px;
+    height: auto;
+    min-height: 225px;
+  }
+
+  .parte-branca h2 {
+    font-size: 24px;
+  }
+
+  .parte-branca p {
+    font-size: 15px;
+  }
+
+  .parte-branca p br {
+    display: none;
+  }
+
+  .parte-branca button {
+    font-size: 15px;
+  }
+
+  /* CONTATO */
+
+  #card-contato {
+    width: 90%;
+  }
+
+  #card-contato h1 {
+    font-size: 52px;
+  }
+
+  #card-contato p {
+    font-size: 24px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    margin-top: 160px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .footer-brand img {
+    width: 220px;
+  }
+}
+
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+  .espaco_lateral {
+    width: 90%;
+  }
+
+  /* MENU */
+
+  .page-intro {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo perfil"
+      "menu menu";
+
+    row-gap: 25px;
+    padding: 20px 5%;
+  }
+
+  .logo img {
+    width: 100px;
+  }
+
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+  }
+
+  .menu a {
+    font-size: 16px;
+  }
+
+  .perfil svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* BANNER */
+
+  #banner {
+    margin-bottom: 140px;
+  }
+
+  .carousel {
+    height: 560px;
+  }
+
+  .slide {
+    background-size: cover;
+    background-position: center;
+  }
+
+  #banner-titulo,
+  #banner-texto,
+  #banner-botao {
+    margin-left: 7%;
+  }
+
+  #banner-titulo span,
+  #banner-titulo p {
+    font-size: clamp(30px, 5.5vw, 48px);
+    margin-right: 9px;
+  }
+
+  #banner-titulo #linha1 p,
+  #banner-titulo #linha1 span {
+    margin-top: 95px;
+  }
+
+  #linha1,
+  #linha2 {
+    flex-wrap: wrap;
+  }
+
+  #banner-texto,
+  #banner-botao {
+    margin-top: 45px;
+  }
+
+  #banner-texto p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  #banner-botao button {
+    padding: 16px 22px;
+    font-size: 18px;
+  }
+
+  .seta {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .anterior {
+    left: 10px;
+  }
+
+  .proximo {
+    right: 10px;
+  }
+
+  /* CARDS */
+
+  #cards {
+    margin-bottom: 150px;
+  }
+
+  #carta {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .card {
+    width: calc(50% - 15px);
+    min-height: 300px;
+    height: auto;
+  }
+
+  .card:last-child {
+    width: 60%;
+  }
+
+  /* FUNDAMENTOS */
+
+  #secao-basicos {
+    min-height: 550px;
+    height: auto;
+    padding: 60px 5%;
+    margin-bottom: 150px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .conteudo-basicos {
+    width: 90%;
+    margin: 0;
+  }
+
+  .conteudo-basicos h1 {
+    font-size: 55px;
+  }
+
+  .descricao-basicos {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .lista-basicos p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .botao-basicos {
+    font-size: 18px;
+    margin-top: 40px;
+  }
+
+  /* QUIZZES */
+
+  #quizzes {
+    margin-bottom: 150px;
+  }
+
+  #quizzes h1 {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  #card-conhecimento {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 35px 25px;
+    gap: 35px;
+  }
+
+  #frase-lado {
+    font-size: 22px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #cards-quiz {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .card-quiz {
+    width: 50%;
+  }
+
+  .parte-azul {
+    height: 140px;
+  }
+
+  .parte-azul img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .parte-branca {
+    min-height: 230px;
+    padding: 18px;
+  }
+
+  .parte-branca h2 {
+    font-size: 22px;
+  }
+
+  .parte-branca p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .parte-branca button {
+    font-size: 14px;
+    padding: 11px;
+  }
+
+  /* CONTATO */
+
+  #contato {
+    margin-top: 0;
+  }
+
+  #card-contato {
+    width: 95%;
+    padding: 50px 25px;
+  }
+
+  #card-contato h1 {
+    font-size: 38px;
+  }
+
+  #card-contato p {
+    font-size: 20px;
+    line-height: 1.5;
+    padding: 30px 0 40px;
+  }
+
+  #card-contato button {
+    font-size: 20px;
+    padding: 13px 35px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 50px 5% 20px;
+    margin-top: 140px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+
+  .footer-brand img {
+    width: 190px;
+  }
+
+  .footer-navigation h3,
+  .footer-contact h3 {
+    font-size: 21px;
+  }
+
+  .footer-navigation a,
+  .contact-item span,
+  .contact-item a {
+    font-size: 16px;
+  }
+
+  .contact-item {
+    gap: 12px;
+  }
+
+  .contact-item svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .footer-social {
+    gap: 20px;
+  }
+
+  .footer-social svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-bottom p {
+    font-size: 15px;
+  }
+}
+
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+
+  .espaco_lateral {
+    width: 90%;
+  }
+
+  /* MENU */
+
+  .page-intro {
+    padding: 18px 5%;
+    row-gap: 20px;
+  }
+
+  .logo img {
+    width: 85px;
+  }
+
+  .menu {
+    gap: 12px 18px;
+  }
+
+  .menu a {
+    font-size: 14px;
+  }
+
+  .perfil svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* BANNER */
+
+  #banner {
+    margin-bottom: 110px;
+  }
+
+  .carousel {
+    height: 480px;
+  }
+
+  .slide {
+    background-position: center;
+    background-size: cover;
+  }
+
+  #banner-titulo,
+  #banner-texto,
+  #banner-botao {
+    margin-left: 9%;
+    margin-right: 7%;
+  }
+
+  #banner-titulo #linha1 p,
+  #banner-titulo #linha1 span {
+    margin-top: 75px;
+  }
+
+  #banner-titulo span,
+  #banner-titulo p {
+    font-size: clamp(25px, 7vw, 36px);
+    margin-right: 7px;
+  }
+
+  #linha1,
+  #linha2 {
+    flex-wrap: wrap;
+  }
+
+  #banner-texto,
+  #banner-botao {
+    margin-top: 35px;
+  }
+
+  #banner-texto p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  #banner-texto br {
+    display: none;
+  }
+
+  #banner-botao button {
+    font-size: 15px;
+    padding: 13px 17px;
+    border-radius: 10px;
+  }
+
+  .seta {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .anterior {
+    left: 5px;
+  }
+
+  .proximo {
+    right: 5px;
+  }
+
+  .indicadores {
+    bottom: 15px;
+  }
+
+  .bolinha {
+    width: 10px;
+    height: 10px;
+  }
+
+  /* CARDS */
+
+  #cards {
+    margin-bottom: 120px;
+  }
+
+  #carta {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .card,
+  .card:last-child {
+    width: 100%;
+    max-width: 350px;
+    min-height: 280px;
+    padding: 30px 25px;
+  }
+
+  .card svg,
+  .card img {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 20px;
+  }
+
+  .card-titulo {
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .card-texto {
+    font-size: 17px;
+  }
+
+  .faixa-azul {
+    height: 180px;
+  }
+
+  /* FUNDAMENTOS */
+
+  #secao-basicos {
+    min-height: 520px;
+    padding: 45px 7%;
+    margin-bottom: 120px;
+    background-position: center;
+  }
+
+  .conteudo-basicos {
+    width: 100%;
+    margin: 0;
+  }
+
+  .conteudo-basicos h1 {
+    font-size: 43px;
+    margin-bottom: 22px;
+  }
+
+  .descricao-basicos {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .lista-basicos {
+    margin-top: 20px;
+  }
+
+  .lista-basicos p {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .botao-basicos {
+    font-size: 15px;
+    padding: 12px 18px;
+    margin-top: 30px;
+  }
+
+  /* QUIZZES */
+
+  #quizzes {
+    margin-bottom: 120px;
+  }
+
+  #quizzes h1 {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  #card-conhecimento {
+    padding: 30px 18px;
+    border-radius: 25px;
+    gap: 30px;
+  }
+
+  #frase-lado {
+    font-size: 18px;
+  }
+
+  #cards-quiz {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .card-quiz {
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .parte-azul {
+    height: 140px;
+  }
+
+  .parte-azul img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .parte-branca {
+    min-height: 0;
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+  }
+
+  .parte-branca h2 {
+    font-size: 23px;
+    margin-top: 5px;
+  }
+
+  .parte-branca p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .parte-branca button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  /* CONTATO */
+
+  #contato {
+    margin-top: 0;
+  }
+
+  #card-contato {
+    width: 100%;
+    padding: 40px 20px;
+    border-radius: 15px;
+  }
+
+  #card-contato h1 {
+    font-size: 27px;
+    line-height: 1.3;
+  }
+
+  #card-contato p {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 25px 0 30px;
+  }
+
+  #card-contato p br {
+    display: none;
+  }
+
+  #card-contato button {
+    font-size: 16px;
+    padding: 12px 30px;
+  }
+
+  /* FOOTER */
+
+  .site-footer {
+    padding: 40px 7% 20px;
+    margin-top: 110px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+    min-height: auto;
+  }
+
+  .footer-brand img {
+    width: 170px;
+  }
+
+  .footer-navigation h3,
+  .footer-contact h3 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .footer-navigation li {
+    margin-bottom: 12px;
+  }
+
+  .footer-navigation a,
+  .contact-item span,
+  .contact-item a {
+    font-size: 15px;
+  }
+
+  .contact-item {
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .contact-item svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .footer-social {
+    gap: 25px;
+    margin-top: 15px;
+  }
+
+  .footer-social svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-bottom {
+    margin-top: 30px;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+
+/* ==================================================
+   CELULARES PEQUENOS
+================================================== */
+
+@media (max-width: 380px) {
+
+  .page-intro {
+    padding: 15px 4%;
+  }
+
+  .logo img {
+    width: 75px;
+  }
+
+  .menu {
+    gap: 10px 13px;
+  }
+
+  .menu a {
+    font-size: 13px;
+  }
+
+  .carousel {
+    height: 430px;
+  }
+
+  #banner {
+    margin-bottom: 90px;
+  }
+
+  #banner-titulo span,
+  #banner-titulo p {
+    font-size: 25px;
+  }
+
+  #banner-texto p {
+    font-size: 13px;
+  }
+
+  #banner-botao button {
+    font-size: 14px;
+    padding: 11px 14px;
+  }
+
+  #cards {
+    margin-bottom: 100px;
+  }
+
+  #secao-basicos {
+    margin-bottom: 100px;
+  }
+
+  .card-titulo {
+    font-size: 20px;
+  }
+
+  .card-texto {
+    font-size: 15px;
+  }
+
+  #quizzes {
+    margin-bottom: 100px;
+  }
+
+  #quizzes h1 {
+    font-size: 25px;
+  }
+
+  #card-contato h1 {
+    font-size: 24px;
+  }
+
+  #card-contato p {
+    font-size: 15px;
+  }
+
+  .site-footer {
+    margin-top: 90px;
+  }
+}
