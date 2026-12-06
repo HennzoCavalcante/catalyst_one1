@@ -1,0 +1,342 @@
+/* Esse é o CSS que coloca o menu de cima e o footer em todas as paginas (exceto a Comunidade e Inicio pq da problema nelas) */
+
+/* =========================================
+   01. VARIÁVEIS
+========================================= */
+
+:root {
+  --navy: #072274;
+  --blue: #0d489f;
+  --mint: #70c2cd;
+  --bg: #f7faf9;
+  --white: #ffffff;
+  --text: #153a7c;
+  --branco: #fff;
+  --preto: #000;
+  --fundo: #f7faf9;
+  --azulEscuro: #03216b;
+  --azul: #1156a8;
+  --azulClaro: #71dbe2;
+  --azulBrilho: #41f2fe;
+}
+
+
+/* ------------- MENU ------------- */
+
+
+
+/* =========================================
+   02. RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+
+  font-family: "Raleway", sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   03. CABEÇALHO
+========================================= */
+
+.page-intro {
+  display: grid;
+
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 60px;
+
+  grid-template-areas:
+    "logo menu menu perfil"
+    "intro intro note note";
+
+  align-items: center;
+
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+  column-gap: 35px;
+  row-gap: 60px;
+
+  padding-top: 35px;
+  padding-bottom: 65px;
+}
+
+/* =========================================
+   04. LOGO
+========================================= */
+
+.logo {
+  grid-area: logo;
+  justify-self: start;
+}
+
+.logo img {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+/* =========================================
+   05. MENU
+========================================= */
+
+.menu {
+  grid-area: menu;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 160px;
+  padding-left: 150px;
+}
+
+.menu a {
+  font-family: "Raleway", sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+
+  color: #000000;
+  text-decoration: none;
+
+  white-space: nowrap;
+
+  transition: color 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* =========================================
+   06. PERFIL
+========================================= */
+
+.perfil {
+  grid-area: perfil;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--navy);
+
+  transition: 0.3s ease;
+}
+
+.perfil svg {
+  width: 80px;
+  height: auto;
+}
+
+.perfil:hover {
+  color: var(--azulClaro);
+  transform: scale(1.08);
+}
+
+
+
+/* ------------- FOOTER ------------- */
+
+
+/* =========================================
+   FOOTER - CATALYST ONE
+========================================= */
+
+.site-footer {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+
+  background-color: #072274;
+  color: #ffffff;
+
+  padding: 70px 7% 20px;
+  margin-top: 100px;
+
+  font-family: "Raleway", sans-serif;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.2fr;
+
+  gap: 60px;
+
+  max-width: 1600px;
+  margin: 0 auto;
+
+  align-items: start;
+}
+
+/* LOGO */
+
+.footer-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 280px;
+}
+
+.footer-brand img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+
+  filter: brightness(0) invert(1);
+}
+
+/* TÍTULOS */
+
+.footer-navigation h3,
+.footer-contact h3 {
+  font-size: 26px;
+  font-weight: 700;
+
+  color: #70c2cd;
+
+  margin-bottom: 25px;
+}
+
+/* NAVEGAÇÃO */
+
+.footer-navigation ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-navigation li {
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.footer-navigation li::before {
+  content: "•";
+
+  position: absolute;
+  left: 0;
+
+  color: #70c2cd;
+  font-size: 22px;
+}
+
+.footer-navigation a {
+  color: #ffffff;
+  text-decoration: none;
+
+  font-size: 20px;
+
+  transition: color 0.3s ease;
+}
+
+.footer-navigation a:hover {
+  color: #70c2cd;
+}
+
+/* CONTATO */
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+
+  gap: 25px;
+
+  margin-bottom: 25px;
+}
+
+.contact-item svg {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: #70c2cd;
+
+  stroke-width: 1.7;
+}
+
+.contact-item span,
+.contact-item a {
+  font-size: 20px;
+  font-weight: 400;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #70c2cd;
+}
+
+/* REDES SOCIAIS */
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+
+  margin-top: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  transition: 0.3s ease;
+}
+
+.footer-social svg {
+  width: 42px;
+  height: 42px;
+}
+
+.footer-social a:hover {
+  color: #70c2cd;
+  transform: translateY(-3px);
+}
+
+/* DIREITOS AUTORAIS */
+
+.footer-bottom {
+  text-align: center;
+
+  margin-top: 40px;
+  padding-top: 15px;
+}
+
+.footer-bottom p {
+  font-size: 20px;
+  font-weight: 400;
+
+  color: #ffffff;
+}
